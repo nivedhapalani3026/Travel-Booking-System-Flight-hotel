@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Booking System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f4f6f9;
+    }
+    h2 {
+      color: #333;
+    }
+    .receipt {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+    .highlight {
+      color: #007BFF;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Travel Booking System (Flight + Hotel)</h2>
+  <div id="output"></div>
+
+  <script>
+    // Flight booking object
+    const flight = {
+      flightNumber: "AI203",
+      airline: "Air India",
+      departure: "Delhi",
+      arrival: "Mumbai",
+      date: "2025-10-10"
+    };
+
+    // Hotel booking object
+    const hotel = {
+      hotelName: "Taj Palace",
+      location: "Mumbai",
+      nights: 3
+    };
+
+    // Object Destructuring
+    const { flightNumber } = flight;
+    const { hotelName } = hotel;
+
+    // Merge flight + hotel using Spread Operator
+    const booking = { ...flight, ...hotel };
+
+    // Function with Rest Parameter → Add multiple travelers
+    function addTravelers(...names) {
+      return names;
+    }
+
+    // Example travelers
+    const travelers = addTravelers("Rahul", "Sneha", "Amit");
+
+    // Booking confirmation using Template Literals
+    function generateReceipt(booking, travelers) {
+      return `
+        <div class="receipt">
+          <h3>Booking Confirmation</h3>
+          <p><span class="highlight">Flight:</span> ${booking.flightNumber} (${booking.airline})</p>
+          <p><span class="highlight">From:</span> ${booking.departure} → <span class="highlight">To:</span> ${booking.arrival}</p>
+          <p><span class="highlight">Date:</span> ${booking.date}</p>
+          <p><span class="highlight">Hotel:</span> ${booking.hotelName || booking.hotel?.name || "No hotel booked"}</p>
+          <p><span class="highlight">Location:</span> ${booking.location || "N/A"}</p>
+          <p><span class="highlight">Travelers:</span> ${travelers.join(", ")}</p>
+        </div>
+      `;
+    }
+
+    // Show output in webpage
+    document.getElementById("output").innerHTML = generateReceipt(booking, travelers);
+
+    // Example: If only flight booked (no hotel)
+    const flightOnlyBooking = { ...flight };
+    document.getElementById("output").innerHTML += generateReceipt(flightOnlyBooking, ["Kiran"]);
+  </script>
+</body>
+</html>
